@@ -295,6 +295,7 @@ function toggleChatBox() {
     }
 }
 
+
 function sendMessage() {
     var userInput = document.getElementById('user-input').value;
     appendMessage('user', userInput);
@@ -311,6 +312,7 @@ function appendMessage(sender, message) {
     chatBox.appendChild(messageDiv);
     chatBox.scrollTop = chatBox.scrollHeight;
 }
+
 
 function displayOptions() {
     var options = [
@@ -472,8 +474,8 @@ function closeChatBox() {
 }
 
 
-// ========================Script to populate modal with project details================//
-$(document).ready(function () {
+ // ========================Script to populate modal with project details================//
+ $(document).ready(function () {
     $('.view-details-btn').on('click', function () {
         var title = $(this).data('title');
         var description = $(this).data('description');
