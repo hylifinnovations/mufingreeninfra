@@ -1250,3 +1250,53 @@ body{background:#fff}
 @media (max-width:1080px){.pb{grid-template-columns:1fr 1fr}.pb-p3{grid-column:1/-1}.pb-p3 .pb-steps{columns:2;column-gap:24px}.pb-p3 .pb-steps::before{display:none}.pb-p3 .pb-steps li{break-inside:avoid}}
 @media (max-width:760px){.pb{grid-template-columns:1fr}.pb-p3 .pb-steps{columns:1}.pb-p3 .pb-steps::before{display:block}.pb-rail{flex-wrap:wrap;gap:8px}.pb-rail i{display:none}.pb-chip small{display:none}.pb-media{aspect-ratio:16/7}}
 @media (max-width:760px){.pb-rail{display:none}}
+
+/* ===== Research plan update (Nov 2026) ===== */
+/* smart form */
+.form-sub{margin:6px 0 -4px;padding-top:14px;border-top:1px solid var(--line);font-weight:800;color:var(--deep);font-size:15px}
+.form-sub span{font-weight:500;color:var(--muted);font-size:13px}
+/* 5-step strip */
+.steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.steps5::before{content:"";position:absolute;left:8%;right:8%;top:44px;height:2px;background:repeating-linear-gradient(90deg,var(--green) 0 8px,transparent 8px 14px);opacity:.3}
+.steps5 li{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 20px 24px;display:flex;flex-direction:column;gap:10px;transition:transform .35s var(--ease),box-shadow .35s}
+.steps5 li:hover{transform:translateY(-5px);box-shadow:0 22px 44px -24px rgba(4,33,26,.28)}
+.s5-top{display:flex;align-items:center;justify-content:space-between}
+.s5-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#E3F6EA;color:var(--green)}
+.s5-ico svg{width:22px;height:22px}
+.s5-n{font:800 13px/1 var(--display);color:var(--muted);letter-spacing:.08em}
+.steps5 h3{margin:4px 0 0}
+.steps5 p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.steps5 li:last-child .s5-ico{background:var(--green);color:#fff}
+.steps5-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media (max-width:1080px){.steps5{grid-template-columns:repeat(2,minmax(0,1fr))}.steps5::before{display:none}.steps5 li:last-child{grid-column:1/-1}}
+@media (max-width:560px){.steps5{grid-template-columns:1fr}.steps5 li:last-child{grid-column:auto}}
+/* grouped logo wall */
+.logo-groups{display:grid;grid-template-columns:4fr 3fr 2fr;gap:18px}
+.lg-label{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.logo-groups .logo-wall.lw-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.logo-groups .logo-wall.lw-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.logo-groups .logo-wall.lw-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1180px){.logo-groups{grid-template-columns:1fr}}
+@media (max-width:640px){.logo-groups .logo-wall.lw-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* segment spec chips */
+.spec-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.spec-chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--deep)}
+.spec-chips span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+/* quick enquiry on segment pages */
+.qf{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;padding:40px;align-items:start}
+.qf-copy{display:flex;flex-direction:column;gap:12px}
+.qf .form{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.qf{grid-template-columns:1fr;gap:22px;padding:24px}}
+@media (max-width:560px){.qf .form{grid-template-columns:1fr}}
+/* mobile bottom action bar */
+.mbar{display:none}
+@media (max-width:760px){
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:95;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(4,33,26,.08)}
+  .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:14px;font-size:12.5px;font-weight:700;color:var(--deep)}
+  .mbar a svg{width:20px;height:20px;color:var(--green)}
+  .mbar a.mbar-main{flex-direction:row;gap:8px;background:var(--green);color:#fff;font-size:15px}
+  .mbar a.mbar-main svg{color:#fff}
+  .fab{display:none!important}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media print{.mbar{display:none!important}}

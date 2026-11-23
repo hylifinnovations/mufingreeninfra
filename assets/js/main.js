@@ -421,3 +421,16 @@
     b.addEventListener('pointerleave', function () { b.style.transform = ''; });
   });
 })();
+
+/* contact form: pre-select "I'm interested in" from ?interest= (e.g. contact.html?interest=e-bus) */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('interest'); if (!q) return;
+    var sel = document.querySelector('select[name="interest"]'); if (!sel) return;
+    q = q.toLowerCase();
+    for (var i = 0; i < sel.options.length; i++) {
+      var o = sel.options[i];
+      if ((o.text + ' ' + o.value).toLowerCase().indexOf(q) > -1) { sel.selectedIndex = i; break; }
+    }
+  } catch (e) {}
+})();
