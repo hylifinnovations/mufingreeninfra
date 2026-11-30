@@ -251,26 +251,30 @@
   /* ---------- footprint map ---------- */
   var STATES = [
     { id: 'all', name: 'All India' },
-    { id: 'mh', name: 'Maharashtra', ex: 5, wip: 4, pipe: 6, cities: ['Bhandara', 'Buldhana', 'Chandrapur', 'Nashik', 'Pandharpur', 'Solapur', 'Nagpur', 'Wathoda', 'Khapri', 'Marol', 'Vashi'] },
-    { id: 'up', name: 'Uttar Pradesh', ex: 4, wip: 4, pipe: 5, cities: ['Aligarh', 'Kaushambi', 'Jalaun', 'Azamgarh', 'Noida', 'Moradabad', 'Chitrakoot', 'Mathura'] },
-    { id: 'dl', name: 'Delhi', ex: 4, wip: 3, pipe: 3, cities: ['Rohini', 'Burari 1', 'Burari 2', 'Okhla', 'Tehkhand', 'Rajghat'] },
-    { id: 'rj', name: 'Rajasthan', ex: 4, wip: 4, pipe: 5, cities: ['Bagrana', 'Udaipur', 'Kota', 'Bhilwara'] },
-    { id: 'hr', name: 'Haryana', ex: 4, wip: 0, pipe: 7, cities: ['Karnal', 'Panchkula', 'Jagadhri'] },
-    { id: 'gj', name: 'Gujarat', ex: 4, wip: 0, pipe: 4, cities: ['Surat', 'Bhestan', 'Pal'] },
+    { id: 'mh', name: 'Maharashtra', ex: 14, wip: 4, pipe: 6, cities: ['Bhandara', 'Buldhana', 'Chandrapur', 'Nashik', 'Pandharpur', 'Solapur', 'Nagpur', 'Wathoda', 'Khapri', 'Marol', 'Vashi', 'Jalna', 'Chikalthana', 'Aurangabad', 'Pune'] },
+    { id: 'rj', name: 'Rajasthan', ex: 8, wip: 4, pipe: 5, cities: ['Bagrana', 'Udaipur', 'Kota', 'Bhilwara', 'Bikaner', 'Ajmer', 'Alwar', 'Jodhpur'] },
+    { id: 'dl', name: 'Delhi', ex: 6, wip: 3, pipe: 0, cities: ['Rohini', 'Burari 1', 'Burari 2', 'Okhla', 'Tehkhand', 'Rajghat'] },
+    { id: 'up', name: 'Uttar Pradesh', ex: 9, wip: 0, pipe: 0, cities: ['Aligarh', 'Kaushambi', 'Jalaun', 'Azamgarh', 'Noida', 'Moradabad', 'Chitrakoot', 'Mathura'] },
+    { id: 'gj', name: 'Gujarat', ex: 4, wip: 0, pipe: 0, cities: ['Surat', 'Bhestan', 'Pal', 'Ektanagar'] },
+    { id: 'br', name: 'Bihar', ex: 0, wip: 4, pipe: 2, cities: ['Purnia'] },
+    { id: 'hr', name: 'Haryana', ex: 3, wip: 0, pipe: 0, cities: ['Karnal', 'Panchkula', 'Jagadhri'] },
+    { id: 'ap', name: 'Andhra Pradesh', ex: 0, wip: 3, pipe: 3, cities: ['Alipiri (Tirupati)', 'Kurnool', 'Nellore'] },
     { id: 'tg', name: 'Telangana', ex: 2, wip: 0, pipe: 0, cities: ['Karimnagar', 'Nizamabad'] },
-    { id: 'or', name: 'Odisha', ex: 1, wip: 0, pipe: 0, cities: ['Berhampur'] },
+    { id: 'or', name: 'Odisha', ex: 1, wip: 0, pipe: 2, cities: ['Berhampur'] },
     { id: 'ml', name: 'Meghalaya', ex: 1, wip: 0, pipe: 0, cities: ['Shillong'] },
-    { id: 'ap', name: 'Andhra Pradesh', ex: 0, wip: 1, pipe: 0, cities: ['Alipiri (Tirupati)'] },
     { id: 'mp', name: 'Madhya Pradesh', ex: 0, wip: 1, pipe: 4, cities: [] },
-    { id: 'ct', name: 'Chhattisgarh', ex: 0, wip: 0, pipe: 5, cities: [], pipelineOnly: true }
+    { id: 'ka', name: 'Karnataka', ex: 0, wip: 0, pipe: 8, cities: [], pipelineOnly: true },
+    { id: 'ct', name: 'Chhattisgarh', ex: 0, wip: 0, pipe: 3, cities: [], pipelineOnly: true }
   ];
   var PINS = [
     ['New Delhi · 6 depots', 'dl', 28.72, 77.12], ['Karnal', 'hr', 29.69, 76.99], ['Panchkula', 'hr', 30.69, 76.86], ['Jagadhri', 'hr', 30.17, 77.30],
     ['Aligarh', 'up', 27.88, 78.08], ['Jalaun', 'up', 26.14, 79.33], ['Azamgarh', 'up', 26.07, 83.18], ['Moradabad', 'up', 28.84, 78.77], ['Chitrakoot', 'up', 25.20, 80.90], ['Mathura', 'up', 27.49, 77.67],
     ['Bagrana, Jaipur', 'rj', 26.88, 75.92], ['Udaipur', 'rj', 24.58, 73.71], ['Kota', 'rj', 25.21, 75.86], ['Bhilwara', 'rj', 25.35, 74.63],
-    ['Surat · Bhestan · Pal', 'gj', 21.17, 72.83], ['Berhampur', 'or', 19.31, 84.79], ['Karimnagar', 'tg', 18.44, 79.13], ['Nizamabad', 'tg', 18.67, 78.09],
+    ['Bikaner', 'rj', 28.02, 73.31], ['Ajmer', 'rj', 26.45, 74.64], ['Alwar', 'rj', 27.55, 76.60], ['Jodhpur', 'rj', 26.24, 73.02],
+    ['Surat · Bhestan · Pal', 'gj', 21.17, 72.83], ['Ektanagar', 'gj', 21.84, 73.72], ['Berhampur', 'or', 19.31, 84.79], ['Karimnagar', 'tg', 18.44, 79.13], ['Nizamabad', 'tg', 18.67, 78.09],
     ['Bhandara', 'mh', 21.17, 79.65], ['Buldhana', 'mh', 20.53, 76.18], ['Chandrapur', 'mh', 19.96, 79.30], ['Nashik', 'mh', 20.00, 73.79], ['Pandharpur', 'mh', 17.68, 75.33], ['Solapur', 'mh', 17.66, 75.91],
-    ['Nagpur · Wathoda · Khapri', 'mh', 21.15, 79.09], ['Mumbai · Marol · Vashi', 'mh', 19.10, 72.95], ['Shillong', 'ml', 25.58, 91.89], ['Alipiri, Tirupati', 'ap', 13.65, 79.40]
+    ['Nagpur · Wathoda · Khapri', 'mh', 21.15, 79.09], ['Mumbai · Marol · Vashi', 'mh', 19.10, 72.95], ['Aurangabad · Chikalthana', 'mh', 19.88, 75.37], ['Jalna', 'mh', 19.84, 75.88], ['Pune', 'mh', 18.52, 73.86],
+    ['Shillong', 'ml', 25.58, 91.89], ['Alipiri, Tirupati', 'ap', 13.65, 79.40], ['Kurnool', 'ap', 15.83, 78.04], ['Nellore', 'ap', 14.44, 79.99], ['Purnia', 'br', 25.78, 87.47]
   ];
   function merc(lat) { return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); }
   function proj(lat, lon) { return { x: (lon - 68.11) / 29.29 * 100, y: (merc(37.1) - merc(lat)) / (merc(37.1) - merc(8.08)) * 667.8 / 696 * 100 }; }
@@ -311,7 +315,7 @@
     });
 
     // ---- growth phases: delivered -> under execution -> pipeline ----
-    var GHOST = [['Madhya Pradesh', 'mp', 23.4, 78.3, 2], ['Chhattisgarh', 'ct', 21.4, 81.9, 3]];
+    var GHOST = [['Madhya Pradesh', 'mp', 23.4, 78.3, 2], ['Karnataka', 'ka', 14.9, 75.8, 3], ['Chhattisgarh', 'ct', 21.4, 81.9, 3]];
     var ghostEls = GHOST.map(function (g) {
       var c = proj(g[2], g[3]), el = document.createElement('span'); el.className = 'ghost-pin'; el.style.left = c.x + '%'; el.style.top = c.y + '%';
       el.setAttribute('data-phase', g[4]); el.innerHTML = '<i></i><span class="tip">' + g[0] + (g[4] === 2 ? ' · under execution' : ' · pipeline') + '</span>';
@@ -346,7 +350,7 @@
       var s = STATES.filter(function (x) { return x.id === id; })[0];
       var d = id === 'all' ? { name: 'All India', ex: TOT.ex, wip: TOT.wip, pipe: TOT.pipe, cities: null } : s;
       var cities = id === 'all'
-        ? '<span>' + TOT.cities + '+ project locations</span><span>11 states</span><span>HQ: Delhi NCR</span>'
+        ? '<span>' + TOT.cities + '+ project locations</span><span>' + STATES.filter(function (s) { return s.id !== 'all' && !s.pipelineOnly; }).length + ' states</span><span>HQ: Delhi NCR</span>'
         : (d.cities.length ? d.cities.map(function (c) { return '<span>' + c + '</span>'; }).join('') : '<span>Projects under execution</span>');
       card.innerHTML =
         '<div class="row between center gap-12"><h3 class="h4" style="color:#fff">' + d.name + '</h3><span class="chip chip-dark"><span class="dot"></span>' + (id === 'all' ? 'Pan-India' : 'Active state') + '</span></div>' +

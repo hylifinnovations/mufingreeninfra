@@ -102,7 +102,7 @@ if ($type === 'career') {
         'Name' => $name, 'Company' => field('company', 160), 'Email' => $email, 'Phone' => $phone,
         'Interested in' => field('interest', 80),
         'Vehicles' => field('vehicles', 10), 'Location' => field('location', 160),
-        'HT connection' => field('ht', 40), 'Scheme' => field('scheme', 60),
+        'HT connection' => field('ht', 40),
         'Timeline' => (field('timeline', 40) !== '' ? field('timeline', 40) : field('when', 40)),
         'Best time to call' => field('calltime', 40),
         'Project details' => field('msg', 3000),
