@@ -261,7 +261,7 @@
     { id: 'ap', name: 'Andhra Pradesh', ex: 0, wip: 3, pipe: 3, cities: ['Alipiri (Tirupati)', 'Kurnool', 'Nellore'] },
     { id: 'tg', name: 'Telangana', ex: 2, wip: 0, pipe: 0, cities: ['Karimnagar', 'Nizamabad'] },
     { id: 'or', name: 'Odisha', ex: 1, wip: 0, pipe: 2, cities: ['Berhampur'] },
-    { id: 'ml', name: 'Meghalaya', ex: 1, wip: 0, pipe: 0, cities: ['Shillong'] },
+    { id: 'ml', name: 'Meghalaya', ex: 1, wip: 0, pipe: 1, cities: ['Shillong', 'Tura'] },
     { id: 'mp', name: 'Madhya Pradesh', ex: 0, wip: 1, pipe: 4, cities: [] },
     { id: 'ka', name: 'Karnataka', ex: 0, wip: 0, pipe: 8, cities: [], pipelineOnly: true },
     { id: 'ct', name: 'Chhattisgarh', ex: 0, wip: 0, pipe: 3, cities: [], pipelineOnly: true }
