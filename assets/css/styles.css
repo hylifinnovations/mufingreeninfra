@@ -1300,3 +1300,28 @@ body{background:#fff}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 @media print{.mbar{display:none!important}}
+
+/* ===== Projects: featured + all projects (Dec 2026) ===== */
+.fp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fp-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:24px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.fp-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),#7AD3A0)}
+.fp-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -26px rgba(4,33,26,.3)}
+.fp-top{display:flex;justify-content:space-between;align-items:center}
+.fp-n{font:800 13px/1 var(--display);letter-spacing:.1em;color:var(--muted)}
+.fp-status{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em}
+.fp-done{background:#E3F6EA;color:#0A6B3A}
+.fp-live{background:#FFF3D6;color:#8A5A00}
+.fp-place h3{margin:0}
+.fp-place p{margin:2px 0 0;color:var(--muted);font-weight:600}
+.fp-client{margin:0;font-weight:800;color:var(--deep);font-size:16px}
+.fp-client span,.fp-work span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.fp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.fp-facts div{background:#F4F8F5;border-radius:14px;padding:10px 12px}
+.fp-facts dt{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.fp-facts dd{margin:3px 0 0;font-weight:800;color:var(--deep);font-size:14px;line-height:1.3}
+.fp-story{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;flex:1}
+.fp-work{margin:0;padding-top:12px;border-top:1px solid var(--line);font-weight:700;color:var(--deep);font-size:14px}
+.ap-table th[scope=row]{white-space:nowrap}
+.ap-table td:nth-child(2){min-width:220px}
+@media (max-width:1080px){.fp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.fp-grid{grid-template-columns:1fr}.fp-facts{grid-template-columns:1fr 1fr}}
