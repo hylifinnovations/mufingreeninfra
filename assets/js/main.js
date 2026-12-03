@@ -139,7 +139,7 @@
         $$('.filter-btn', bar).forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
         var f = btn.getAttribute('data-filter');
-        $$('[data-cat]', target).forEach(function (it) { it.classList.toggle('is-hidden', f !== 'all' && it.getAttribute('data-cat') !== f); });
+        $$('[data-cat]', target).forEach(function (it) { it.classList.toggle('is-hidden', f !== 'all' && (' ' + it.getAttribute('data-cat') + ' ').indexOf(' ' + f + ' ') < 0); });
       });
     });
   });
